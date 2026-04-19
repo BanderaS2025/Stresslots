@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Stress Slots</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <span class="app-name">🎰 Stress Slots</span>
+      <span class="app-sub">Anti-stress edition</span>
+    </div>
+    <div class="balance-wrap">
+      <span class="balance-label">COINS</span>
+      <span class="balance-value" id="balance">1000</span>
+    </div>
+  </div>
+
+  <!-- MACHINE -->
+  <div class="machine">
+
+    <!-- Декоративные огни -->
+    <div class="lights" id="lights"></div>
+
+    <!-- Название машины -->
+    <div class="machine-title">
+      <span>★</span> LUCKY BEAST <span>★</span>
+    </div>
+
+    <!-- Барабаны -->
+    <div class="reels-wrap">
+      <div class="reels-window">
+        <!-- Барабан 1 -->
+        <div class="reel-col">
+          <div class="reel" id="reel-0">
+            <div class="reel-inner" id="reel-inner-0"></div>
+          </div>
+        </div>
+        <!-- Разделитель -->
+        <div class="reel-divider"></div>
+        <!-- Барабан 2 -->
+        <div class="reel-col">
+          <div class="reel" id="reel-1">
+            <div class="reel-inner" id="reel-inner-1"></div>
+          </div>
+        </div>
+        <!-- Разделитель -->
+        <div class="reel-divider"></div>
+        <!-- Барабан 3 -->
+        <div class="reel-col">
+          <div class="reel" id="reel-2">
+            <div class="reel-inner" id="reel-inner-2"></div>
+          </div>
+        </div>
+        <!-- Линия выигрыша -->
+        <div class="win-line" id="win-line"></div>
+      </div>
+    </div>
+
+    <!-- Результат -->
+    <div class="result-wrap" id="result-wrap">
+      <div class="result-text" id="result-text"></div>
+      <div class="result-amount" id="result-amount"></div>
+    </div>
+
+    <!-- Ставка -->
+    <div class="bet-section">
+      <span class="bet-label">BET</span>
+      <div class="bet-controls">
+        <button class="bet-btn" onclick="changeBet(-10)">−</button>
+        <span class="bet-value" id="bet-value">10</span>
+        <button class="bet-btn" onclick="changeBet(10)">+</button>
+      </div>
+      <button class="bet-max" onclick="setMaxBet()">MAX</button>
+    </div>
+
+    <!-- Кнопка SPIN -->
+    <button class="btn-spin" id="btn-spin" onclick="spin()">
+      <span class="spin-icon">🎰</span>
+      <span class="spin-text">SPIN</span>
+    </button>
+
+    <!-- Статистика -->
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-label">SPINS</span>
+        <span class="stat-val" id="stat-spins">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">WINS</span>
+        <span class="stat-val" id="stat-wins">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">BEST WIN</span>
+        <span class="stat-val" id="stat-best">0</span>
+      </div>
+    </div>
+
+  </div><!-- /machine -->
+
+  <!-- ТАБЛИЦА ВЫПЛАТ -->
+  <div class="paytable">
+    <div class="paytable-title">💰 Paytable</div>
+    <div class="paytable-grid" id="paytable-grid"></div>
+  </div>
+
+  <!-- КНОПКА СБРОСА -->
+  <button class="btn-reset" onclick="resetGame()">↺ Reset coins</button>
+
+  <!-- ОВЕРЛЕЙ ПОБЕДЫ -->
+  <div class="win-overlay" id="win-overlay">
+    <div class="win-overlay-content">
+      <div class="win-overlay-emoji" id="win-overlay-emoji">🎉</div>
+      <div class="win-overlay-title" id="win-overlay-title">BIG WIN!</div>
+      <div class="win-overlay-amount" id="win-overlay-amount">+500</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

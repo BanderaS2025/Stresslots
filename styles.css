@@ -1,0 +1,408 @@
+/* ═══════════════════════════════════════════
+   STRESS SLOTS — styles.css
+   Тёмная тема, золотые акценты
+═══════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg:      #0A0A0F;
+  --bg2:     #12121A;
+  --bg3:     #1A1A26;
+  --gold:    #F59E0B;
+  --gold2:   #FCD34D;
+  --gold3:   #FBBF24;
+  --red:     #EF4444;
+  --green:   #10B981;
+  --text:    #F0F0F0;
+  --text-dim:#6B7280;
+  --border:  rgba(245,158,11,0.15);
+  --ease:    cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Размер одного символа в барабане */
+  --symbol-h: 80px;
+}
+
+html, body {
+  width: 100%; min-height: 100vh;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15px; line-height: 1.5;
+  overflow-x: hidden; overscroll-behavior: none;
+  padding-bottom: 32px;
+}
+
+
+/* ── HEADER ── */
+.header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.app-name {
+  font-size: 18px; font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; display: block;
+}
+.app-sub { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+
+.balance-wrap {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 50px; padding: 6px 16px; text-align: right;
+}
+.balance-label { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 2px; display: block; }
+.balance-value {
+  font-size: 22px; font-weight: 900; color: var(--gold2);
+  transition: transform 0.2s;
+}
+.balance-value.bump { animation: balanceBump 0.3s var(--ease); }
+@keyframes balanceBump {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.2); color: var(--green); }
+}
+
+
+/* ── МАШИНА ── */
+.machine {
+  margin: 16px;
+  background: var(--bg2);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 16px 16px 20px;
+  position: relative;
+  box-shadow: 0 0 40px rgba(245,158,11,0.06), 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* Огни */
+.lights {
+  position: absolute; top: -8px; left: 16px; right: 16px;
+  height: 16px; display: flex; justify-content: space-around;
+  align-items: center;
+}
+.light {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+  animation: lightBlink 1.2s ease-in-out infinite;
+}
+.light:nth-child(even)  { animation-delay: -0.6s; background: var(--red); box-shadow: 0 0 6px var(--red); }
+.light:nth-child(3n)    { animation-delay: -0.3s; background: var(--green); box-shadow: 0 0 6px var(--green); }
+.light:nth-child(4n)    { animation-delay: -0.9s; }
+@keyframes lightBlink {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.25; }
+}
+/* Огни быстро мигают во время спина */
+.lights.spinning .light { animation-duration: 0.25s; }
+
+/* Название */
+.machine-title {
+  text-align: center; font-size: 14px; font-weight: 800;
+  color: var(--gold); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+
+
+/* ── БАРАБАНЫ ── */
+.reels-wrap {
+  display: flex; justify-content: center;
+  margin-bottom: 14px;
+}
+
+.reels-window {
+  display: flex; align-items: center;
+  background: #060608;
+  border: 2px solid rgba(245,158,11,0.3);
+  border-radius: 16px;
+  padding: 0 12px;
+  position: relative;
+  overflow: hidden;
+  width: 100%; max-width: 320px;
+  height: calc(var(--symbol-h) + 20px);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* Тени сверху/снизу для эффекта глубины */
+.reels-window::before,
+.reels-window::after {
+  content: '';
+  position: absolute; left: 0; right: 0; height: 36px; z-index: 10;
+  pointer-events: none;
+}
+.reels-window::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(6,6,8,0.95) 0%, transparent 100%);
+}
+.reels-window::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(6,6,8,0.95) 0%, transparent 100%);
+}
+
+.reel-col { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; }
+
+/* Один барабан */
+.reel {
+  width: 100%; height: var(--symbol-h);
+  overflow: hidden; position: relative;
+}
+
+.reel-inner {
+  display: flex; flex-direction: column;
+  transition: none; /* управляем через JS */
+  will-change: transform;
+}
+
+/* Символ */
+.symbol {
+  width: 100%; height: var(--symbol-h);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+}
+
+/* Разделитель между барабанами */
+.reel-divider {
+  width: 2px; height: 70%;
+  background: rgba(245,158,11,0.15);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* Линия выигрыша */
+.win-line {
+  position: absolute; left: 0; right: 0;
+  top: 50%; transform: translateY(-50%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(245,158,11,0.5), transparent);
+  z-index: 5; pointer-events: none;
+}
+.win-line.glow {
+  animation: winLineGlow 0.6s ease-in-out infinite alternate;
+}
+@keyframes winLineGlow {
+  from { background: linear-gradient(90deg, transparent, rgba(245,158,11,0.5), transparent); }
+  to   { background: linear-gradient(90deg, transparent, rgba(245,158,11,1), transparent);
+         box-shadow: 0 0 12px var(--gold); }
+}
+
+
+/* ── РЕЗУЛЬТАТ ── */
+.result-wrap {
+  text-align: center; min-height: 38px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+.result-text {
+  font-size: 14px; font-weight: 700; color: var(--text-dim);
+  letter-spacing: 0.5px; transition: color 0.3s;
+}
+.result-text.win  { color: var(--gold); }
+.result-text.lose { color: var(--red); }
+.result-text.big  { color: var(--gold2); font-size: 16px; }
+
+.result-amount {
+  font-size: 22px; font-weight: 900; color: var(--gold2);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  transform: translateY(4px);
+}
+.result-amount.show {
+  opacity: 1; transform: translateY(0);
+  animation: amountPop 0.4s var(--ease);
+}
+@keyframes amountPop {
+  0%   { transform: scale(0.7) translateY(8px); opacity: 0; }
+  60%  { transform: scale(1.15) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); }
+}
+
+
+/* ── СТАВКА ── */
+.bet-section {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; margin-bottom: 14px;
+}
+.bet-label {
+  font-size: 11px; font-weight: 700; color: var(--text-dim);
+  letter-spacing: 2px;
+}
+.bet-controls {
+  display: flex; align-items: center; gap: 0;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 50px; overflow: hidden;
+}
+.bet-btn {
+  background: none; border: none; color: var(--gold);
+  font-size: 20px; font-weight: 700;
+  padding: 6px 16px; cursor: pointer;
+  transition: background 0.15s;
+}
+.bet-btn:active { background: rgba(245,158,11,0.1); }
+.bet-value {
+  font-size: 18px; font-weight: 800; color: var(--gold2);
+  min-width: 50px; text-align: center;
+}
+.bet-max {
+  background: rgba(245,158,11,0.12); border: 1px solid var(--border);
+  border-radius: 50px; color: var(--gold);
+  font-size: 12px; font-weight: 800; letter-spacing: 1px;
+  padding: 6px 14px; cursor: pointer;
+  transition: background 0.15s;
+}
+.bet-max:active { background: rgba(245,158,11,0.22); }
+
+
+/* ── КНОПКА SPIN ── */
+.btn-spin {
+  width: 100%; padding: 18px;
+  background: linear-gradient(135deg, #D97706, #F59E0B, #FBBF24);
+  border: none; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; cursor: pointer;
+  box-shadow: 0 6px 28px rgba(245,158,11,0.35);
+  transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
+  -webkit-user-select: none; user-select: none;
+  position: relative; overflow: hidden;
+}
+.btn-spin::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+.btn-spin:active:not(:disabled) {
+  transform: scale(0.95);
+  box-shadow: 0 2px 12px rgba(245,158,11,0.2);
+}
+.btn-spin:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.spin-icon { font-size: 24px; }
+.spin-text {
+  font-size: 22px; font-weight: 900; color: #0A0A0F;
+  letter-spacing: 3px;
+}
+
+/* Анимация кнопки во время спина */
+.btn-spin.spinning .spin-icon {
+  animation: spinIcon 0.4s linear infinite;
+}
+@keyframes spinIcon {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+/* ── СТАТИСТИКА ── */
+.stats-row {
+  display: flex; justify-content: space-around;
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.stat-item { text-align: center; }
+.stat-label { font-size: 10px; color: var(--text-dim); font-weight: 700; letter-spacing: 1.5px; display: block; }
+.stat-val   { font-size: 18px; font-weight: 800; color: var(--gold2); display: block; }
+
+
+/* ── ТАБЛИЦА ВЫПЛАТ ── */
+.paytable {
+  margin: 0 16px 14px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 14px 16px;
+}
+.paytable-title {
+  font-size: 13px; font-weight: 800; color: var(--gold);
+  letter-spacing: 1px; margin-bottom: 12px; text-align: center;
+}
+.paytable-grid {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.paytable-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 10px; background: var(--bg3);
+  border-radius: 10px; border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.paytable-row.highlight {
+  border-color: var(--gold);
+  background: rgba(245,158,11,0.08);
+  animation: rowHighlight 0.6s var(--ease);
+}
+@keyframes rowHighlight {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.pt-combo { font-size: 22px; letter-spacing: 4px; }
+.pt-name  { font-size: 12px; color: var(--text-dim); flex: 1; padding: 0 10px; }
+.pt-mult  { font-size: 14px; font-weight: 800; color: var(--gold2); }
+
+
+/* ── RESET ── */
+.btn-reset {
+  display: block; margin: 0 auto 20px;
+  background: none; border: 1px solid rgba(107,114,128,0.3);
+  border-radius: 50px; color: var(--text-dim);
+  font-size: 13px; padding: 8px 20px; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-reset:active { border-color: var(--gold); color: var(--gold); }
+
+
+/* ── WIN OVERLAY ── */
+.win-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.75);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.win-overlay.show {
+  opacity: 1; pointer-events: auto;
+}
+.win-overlay-content {
+  text-align: center;
+  animation: overlayPop 0.5s var(--ease);
+}
+@keyframes overlayPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.win-overlay-emoji  { font-size: 64px; margin-bottom: 8px; }
+.win-overlay-title  {
+  font-size: 40px; font-weight: 900; letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 8px;
+}
+.win-overlay-amount {
+  font-size: 52px; font-weight: 900; color: var(--green);
+  text-shadow: 0 0 20px rgba(16,185,129,0.5);
+}
+
+
+/* ── КОНФЕТТИ ── */
+.confetti-piece {
+  position: fixed; width: 8px; height: 8px;
+  border-radius: 2px; pointer-events: none; z-index: 200;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+
+/* ── АДАПТИВ ── */
+@media (max-width: 360px) {
+  :root { --symbol-h: 68px; }
+  .symbol { font-size: 36px; }
+  .btn-spin { padding: 15px; }
+  .spin-text { font-size: 19px; }
+}
